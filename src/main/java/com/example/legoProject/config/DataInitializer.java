@@ -31,7 +31,7 @@ public class DataInitializer {
                 LegoSet rivendell = new LegoSet(
                     "10316-1",
                     "The Lord of the Rings: Rivendell",
-                    "Icons",
+                    "Lord of the Rings",
                     6167,
                     new BigDecimal("499.99"),
                     new BigDecimal("420.00")
