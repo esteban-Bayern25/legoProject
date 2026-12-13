@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LEGO set tracker</title>
+    <link rel="stylesheet" href="/styles.css?v=6">
+    <script>
+        if (localStorage.getItem("lego-color-mode") === "dark") {
+            document.documentElement.setAttribute("data-mode", "dark");
+        }
+    </script>
+</head>
+<body>
+    <header class="page-header">
+        <div class="title-row">
+            <div>
+                <p class="eyebrow">Three steps. No store login.</p>
+                <h1>LEGO set tracker</h1>
+            </div>
+            <button id="color-mode" class="color-mode" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
+        </div>
+        <p class="lede">Pick a theme to see sets already saved, or type in a set you want to track. Prices here are the retail price and the price you hope to pay. This page does not check stores for live clearance.</p>
+    </header>
+
+    <main>
+        <section class="panel" aria-labelledby="themes-heading">
+            <h2 id="themes-heading"><span class="step">1</span> Pick a theme</h2>
+            <p class="hint">Star Wars and Lord of the Rings appear when a set is saved. Icons, One Piece, and Botanicals are always here.</p>
+            <div id="theme-list" class="theme-list" role="group" aria-label="Themes"></div>
+            <p id="theme-status" class="status" role="status"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="sets-heading">
+            <h2 id="sets-heading"><span class="step">2</span> See the sets</h2>
+            <p id="sets-intro" class="hint">Choose a theme above. Each card shows the retail price and your target price.</p>
+            <div id="set-list" class="set-list"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="add-heading">
+            <h2 id="add-heading"><span class="step">3</span> Add a set</h2>
+            <p class="hint">Type the set number, name, theme, and prices. After you save it, it shows up under that theme.</p>
+            <form id="add-form" novalidate>
+                <div class="fields">
+                    <div class="field">
+                        <label for="set-number">Set number</label>
+                        <input id="set-number" name="setNumber" type="text" autocomplete="off" required placeholder="75192-1">
+                        <p class="field-help">The number on the box, including the dash.</p>
+                    </div>
+                    <div class="field">
+                        <label for="set-name">Set name</label>
+                        <input id="set-name" name="name" type="text" autocomplete="off" required placeholder="Millennium Falcon">
+                    </div>
+                    <div class="field">
+                        <label for="set-theme">Theme</label>
+                        <div class="theme-combo">
+                            <input id="set-theme" name="theme" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="theme-menu" autocomplete="off" required placeholder="Star Wars">
+                            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Show all themes" aria-expanded="false"></button>
+                            <ul id="theme-menu" class="theme-menu" role="listbox" hidden></ul>
+                        </div>
+                        <p class="field-help">Choose a theme from the list, or type one of your own.</p>
+                    </div>
+                    <div class="field">
+                        <label for="piece-count">Piece count <span class="optional">optional</span></label>
+                        <input id="piece-count" name="pieceCount" type="number" inputmode="numeric" min="1" step="1" placeholder="7541">
+                    </div>
+                    <div class="field">
+                        <label for="msrp">Retail price (USD)</label>
+                        <input id="msrp" name="msrp" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="849.99">
+                        <p class="field-help">The listed price, not a sale price.</p>
+                    </div>
+                    <div class="field">
+                        <label for="target-price">Target price (USD) <span class="optional">optional</span></label>
+                        <input id="target-price" name="targetPrice" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="699.99">
+                        <p class="field-help">The price you hope to pay.</p>
+                    </div>
+                </div>
+                <button id="save-set" class="primary" type="submit">Save this set</button>
+                <p id="form-status" class="status" role="status"></p>
+            </form>
+        </section>
+    </main>
+    <script src="/app.js?v=6"></script>
+</body>
+</html>
